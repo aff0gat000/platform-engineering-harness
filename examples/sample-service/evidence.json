@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "project": "Fictional local status service",
+  "state": "reviewable",
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "criterion": "Both local status tests pass",
+      "status": "verified",
+      "evidence": [
+        {
+          "command": "python3 -m unittest discover -s examples/sample-service/tests -v",
+          "expected": "2 tests pass",
+          "observed": "2 tests passed",
+          "environment": "Local Python 3.13.5",
+          "revision": "sha256 of concatenated service.py and tests/test_service.py: 1a1e8a223461e1d29a92a9f8b7f639862bdf0f3bccde854a53531dd3cab279f4",
+          "ref": "evidence/test-results.txt",
+          "result": "pass"
+        }
+      ]
+    }
+  ],
+  "review_ref": "review.md"
+}

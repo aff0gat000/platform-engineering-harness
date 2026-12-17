@@ -1,0 +1,5 @@
+[
+  {"id":"example-economy","available":true,"approved":true,"tier":1,"context_tokens":32000,"max_output_tokens":4000,"input_usd_per_million":0.1,"output_usd_per_million":0.5,"success_rates":{"implementation":0.75}},
+  {"id":"example-balanced","available":true,"approved":true,"tier":2,"context_tokens":64000,"max_output_tokens":8000,"input_usd_per_million":1,"output_usd_per_million":4,"success_rates":{"implementation":0.93}},
+  {"id":"example-advanced","available":true,"approved":true,"tier":3,"context_tokens":128000,"max_output_tokens":16000,"input_usd_per_million":5,"output_usd_per_million":15,"success_rates":{"implementation":0.98}}
+]

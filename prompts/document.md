@@ -1,0 +1,7 @@
+# System-specific documentation prompt
+
+Use the [documentation standard](../standards/documentation.md), [architecture standard](../standards/architecture.md) and [security standard](../standards/security.md). Begin with authorized read-only discovery; inspect existing source, configuration, tests and documentation. Produce a short inventory, verified findings, gaps, unknowns and proposed structure. Adapt to the actual audiences, environments, complexity and criticality.
+
+After review, write or update the applicable documents: overview; business and technical value; getting started; requirements; logical and deployment architecture; network connectivity and security/trust boundaries with diagrams; component/API/configuration reference; user guide; system administrator guide; operations guide; runbooks and playbooks; testing; ownership and limitations. Prefer focused diagrams as code, a precise network matrix, and links to source evidence. Consolidate sections when it improves readability. Mark non-applicable topics and distinguish current, target, assumptions and unknowns.
+
+Generate references from authoritative code or configuration when practical. Validate local links, diagram syntax and actual commands where safe; report checks not performed. Never invent requirements, ports, metrics, business outcomes, approvals or compliance. Keep restricted details in approved private storage. Do not modify infrastructure or application code during a documentation-only task.

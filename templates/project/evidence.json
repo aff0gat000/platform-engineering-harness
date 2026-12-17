@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "project": "New project",
+  "state": "draft",
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "criterion": "Replace with a measurable acceptance criterion",
+      "status": "planned",
+      "evidence": []
+    }
+  ],
+  "review_ref": null
+}
