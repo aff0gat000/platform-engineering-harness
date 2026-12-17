@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0
+
+- Add a goal-only prompt and offline goal packet CLI with optional validated JSON inputs.
+- Add risk-adaptive workflow modes, progressive context guidance and 12 portable domain skills.
+- Keep model recommendations experimental; reuse existing agents rather than implement a runtime.
+- Isolate test discovery and provide `make check`; add goal, skill and package-collision regression tests.
+- Preserve v1 workspace evidence format and previous commands.
+
 ## 0.2.1
 
 - Harden local JSON parsing and numeric model recommendations; reject ambiguous, oversized and non-finite inputs.

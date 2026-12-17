@@ -6,6 +6,7 @@ This project is an independent synthesis. The templates are original summaries a
 | --- | --- |
 | [GitHub Spec Kit](https://github.com/github/spec-kit) | Spec-driven delivery; use instead of duplicating its planning system |
 | [OpenSpec](https://github.com/Fission-AI/OpenSpec) | Incremental specification changes in existing systems |
+| [Agent Skills](https://agentskills.io/specification) | Portable skills and progressive disclosure |
 | [AGENTS.md](https://agents.md/) | Portable repository instructions |
 | [Diátaxis](https://diataxis.fr/) | Reader-centered documentation organization |
 | [arc42](https://arc42.org/overview/) | Architecture documentation concerns |

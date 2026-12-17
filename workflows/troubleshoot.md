@@ -1,0 +1,3 @@
+# Read-only troubleshooting
+
+Follow the [security standard](../standards/security.md). Record the symptom, timing, affected scope, severity and evidence. Identify changes and dependencies, then rank hypotheses. Use only authorized read-only diagnostics and sanitized data; even reads can load production systems or expose restricted information. Distinguish correlation from proven causes. Report findings, confidence, falsifying evidence, missing data and a safe proposed mitigation or recovery plan. Stop when access, permissions or evidence is insufficient. Do not make target-system changes or execute a proposed remediation without a separate approved scope. If an incident is active, follow the organization's incident process and escalation rules.

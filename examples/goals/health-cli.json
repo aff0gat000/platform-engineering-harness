@@ -1,0 +1,7 @@
+{
+  "objective": "Add a local command that reports a service's configured health status",
+  "constraints": ["No network calls", "Preserve existing CLI behavior"],
+  "acceptance_criteria": ["Valid synthetic input returns a status and exit code zero", "Invalid input produces a documented nonzero exit code"],
+  "mode": "auto",
+  "execution": "plan-first"
+}

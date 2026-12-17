@@ -7,6 +7,11 @@ import shutil
 import sys
 from pathlib import Path
 
+if __package__:
+    from .goal import EXECUTION, MODES, load_goal, render_goal, validate_goal
+else:
+    from goal import EXECUTION, MODES, load_goal, render_goal, validate_goal
+
 ROOT = Path(__file__).resolve().parents[1]
 TEMPLATE = ROOT / 'templates' / 'project'
 MAX_LEDGER_BYTES = 1_000_000
@@ -141,8 +146,26 @@ def main(argv=None) -> int:
     check = sub.add_parser('check', help='validate evidence structure, offline')
     check.add_argument('workspace', type=Path)
     check.add_argument('--ready', action='store_true', help='require reviewable state and verified evidence')
+    goal = sub.add_parser('goal', help='render a goal packet for an existing coding agent')
+    goal.add_argument('objective', nargs='?', help='desired outcome in plain language')
+    goal.add_argument('--input', type=Path, help='optional JSON goal file instead of a positional objective')
+    goal.add_argument('--repository', action='append', help='candidate repository path; repeat as needed')
+    goal.add_argument('--mode', choices=MODES, help='requested workflow mode; risk can require escalation')
+    goal.add_argument('--execution', choices=EXECUTION, help='plan first or request scoped local edits')
     args = parser.parse_args(argv)
     try:
+        if args.command == 'goal':
+            if (args.objective is None) == (args.input is None):
+                raise ValueError('provide exactly one objective or --input')
+            data = load_goal(args.input) if args.input else {'objective': args.objective}
+            if args.repository is not None:
+                data['repositories'] = args.repository
+            if args.mode is not None:
+                data['mode'] = args.mode
+            if args.execution is not None:
+                data['execution'] = args.execution
+            print(render_goal(validate_goal(data), ROOT), end='')
+            return 0
         if args.command == 'init':
             init_workspace(args.workspace)
             print('Created draft workspace. Review and fill in the templates.')

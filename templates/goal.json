@@ -1,0 +1,16 @@
+{
+  "objective": "",
+  "context": "",
+  "repositories": [],
+  "environments": [],
+  "audiences": [],
+  "requirements": [],
+  "constraints": [],
+  "preferences": [],
+  "deliverables": [],
+  "acceptance_criteria": [],
+  "out_of_scope": [],
+  "mode": "auto",
+  "execution": "plan-first",
+  "max_correction_attempts": 3
+}

@@ -6,7 +6,7 @@ Complete before initial publication and every material release.
 - [ ] Inspect the exact staged file list and diff, including hidden files, author metadata and all Git history to be published.
 - [ ] Run a dedicated secret scanner (for example Gitleaks) against files and history, and manually review results. Remove restricted content; rotate any exposed credentials. Ignore rules alone are insufficient. For a clean extracted archive run `gitleaks dir . --redact`; for a Git repository also run `gitleaks git . --redact` after committing the exact reviewed files. Use a trusted installation from the [official Gitleaks project](https://github.com/gitleaks/gitleaks) and verify the tool before execution. Stop on findings or scanner failure.
 - [ ] Verify no private repository paths, real environment identifiers, proprietary diagrams, sensitive logs, customer information, personal data or credentials are included.
-- [ ] Run the unit tests and the example ready check. Review the CI configuration and its pinned action revisions.
+- [ ] Run `make check` (unit tests, example tests, and the example ready check). Review the CI configuration and its pinned action revisions.
 - [ ] Enable GitHub secret scanning and push protection, private vulnerability reporting, dependency alerts, and appropriate code scanning.
 - [ ] Configure main branch protection/rulesets, required CI checks, review policy appropriate to the maintainer count, and restricted workflow permissions. Enable Dependabot updates.
 - [ ] Verify the community profile, security reporting channel and repository description.

@@ -1,5 +1,9 @@
 # Adoption guide
 
+## Goal-driven adoption
+
+Start with the [goal-driven guide](goal-driven.md) or just point your agent at the [start prompt](../prompts/start.md). Use native subagents only when useful and authorized; skills are portable instructions, not an orchestration runtime. Keep approval and tool controls in the host.
+
 ## Existing projects
 
 Keep your current application and deployment repositories authoritative. Generate a workspace in a private project location, or copy only the applicable templates after reviewing them. Point your agent at the project's existing instructions and the harness standards. Do not copy this repository's whole instruction file over a project's own policy. Add local tests to the established CI pipeline.

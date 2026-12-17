@@ -2,20 +2,34 @@
 
 A vendor-neutral, human-governed framework for designing, implementing, securing, testing, documenting, and operating production systems with or without AI coding agents.
 
-**Status:** 0.2.1 — early-stage reference implementation. Not a deployment engine, compliance certification, or autonomous agent runtime.
+**Status:** 0.3.0 — early-stage reference implementation. Not a deployment engine, compliance certification, or autonomous agent runtime.
 
 ## Why use it?
 
 Engineering teams need to explain why a system exists, design it safely, prove that it works, and hand it over to operators. This repository supplies a repeatable lifecycle with right-sized artifacts, explicit review gates, and a small offline validator. Existing GitOps, CI, testing and specification tools remain authoritative.
 
-## Quickstart
+## Quickstart — one goal is enough
+
+Use an existing approved coding agent with the [universal start prompt](prompts/start.md):
+
+> Follow the platform engineering harness at its local path. My goal is to add a health-check endpoint and regression tests. Begin with read-only discovery and propose a right-sized plan.
+
+Or generate a portable goal packet using Python 3.10+ (no external packages):
+
+```sh
+python3 scripts/harness.py goal 'Add a health-check endpoint and regression tests'
+```
+
+Give the output to your agent. The CLI only formats the request; the agent discovers context, proposes a mode and selects relevant [skills](skills/README.md). Optional context can be provided via the [goal template](templates/goal.json). See the [goal-driven guide](docs/goal-driven.md) for examples, execution modes and approval boundaries. There is no provider integration or automatic execution.
+
+## Full project workspace
 
 Requirements: Python 3.10 or newer; no third-party Python packages. Run from this repository root.
 
 ```sh
 python3 scripts/harness.py init ./work/sample-service
 python3 scripts/harness.py check ./work/sample-service
-python3 -m unittest discover -s tests -v
+make test  # or python3 -E -S -m unittest discover -s ./tests -t . -v
 ```
 
 The `init` command creates a **new** documentation workspace, never overwrites an existing path. `check` validates its evidence ledger structure and local file references; it does not execute evidence commands or attest correctness. The generated workspace starts in the `draft` state.
@@ -32,7 +46,9 @@ See the [fictional example](examples/sample-service/README.md) for a working min
 
 Model selection is **experimental and optional**. Most interactive users can keep their current approved model and skip the selector entirely. Use the [model selection policy](standards/model-selection.md) and [offline selector](docs/model-selection.md) to recommend an approved, available model using task risk, measured quality and estimated cost. Users retain manual control. No AI provider, account connection or paid API is required.
 
-## Lifecycle
+## Adaptive lifecycle
+
+Choose quick, standard, comprehensive, critical or investigation mode based on the actual risk. See [adaptive workflow](standards/adaptive-workflow.md) and [context management](standards/context-management.md). The following diagram illustrates material implementation work; investigation is read-only and small changes need fewer artifacts.
 
 ```mermaid
 flowchart LR
@@ -54,11 +70,13 @@ Documentation evolves through every phase; approvals are recorded by humans, not
 | Path | Purpose |
 | --- | --- |
 | [standards/](standards/) | Lifecycle, architecture, security, testing, documentation and operations rules |
+| [skills/](skills/README.md) | On-demand, portable domain skills |
+| [templates/goal.json](templates/goal.json) | Optional structured goal input |
 | [workflows/](workflows/) | Task-specific human/agent execution instructions |
 | [templates/project/](templates/project/) | Starter artifacts and evidence ledger |
 | [templates/optional/](templates/optional/) | ADR, component, runbook, playbook and readiness templates |
 | [prompts/](prompts/) | Portable [start](prompts/start.md) and [documentation](prompts/document.md) prompts |
-| [scripts/](scripts/) | Offline scaffolding, structural checks and model recommendation |
+| [scripts/](scripts/) | Offline goal packets, scaffolding, structural checks and model recommendation |
 | [tests/](tests/) | Automated validator and safety tests |
 | [examples/](examples/) | Synthetic, non-production example |
 | [docs/](docs/) | Adoption, references and release checklist |
