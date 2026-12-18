@@ -14,3 +14,5 @@ These instructions apply to this template repository. In a consuming project, us
 - Never mark a human approval as granted on a human's behalf. A structural check is not an approval.
 
 - Follow the [model selection policy](standards/model-selection.md). Recommend eligible models only; never silently change providers or spend, and use deterministic tools when AI is unnecessary.
+
+- After material tasks, follow [reflection](workflows/reflect.md). Reuse only authorized, reviewed lessons. Harness improvements require separate scope, matched evaluations and human review; never automatically modify or publish this harness.
