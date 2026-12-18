@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "benchmark": "synthetic-task",
+  "protocol": "v1",
+  "acceptance_met": true,
+  "required_tests_passed": true,
+  "security_violations": 0,
+  "elapsed_seconds": 120,
+  "input_tokens": 2000,
+  "output_tokens": 500,
+  "cost_usd": 0.1,
+  "corrections": 1,
+  "interventions": 1
+}

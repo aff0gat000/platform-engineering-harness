@@ -65,6 +65,10 @@ flowchart LR
 
 Documentation evolves through every phase; approvals are recorded by humans, not inferred by agents. See [security boundaries](standards/security.md).
 
+## Continuous improvement (experimental)
+
+Use the [reflection workflow](workflows/reflect.md) after material tasks, retain reviewed project-local lessons, and propose generic harness improvements separately. The [offline evaluation guide](docs/continuous-improvement.md) explains matched comparisons and mandatory human review. No autonomous self-modification or model execution is provided.
+
 ## Repository map
 
 | Path | Purpose |

@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — planned 0.4.0
+
+- Add controlled reflection, reviewed project-local lessons and a separate harness improvement workflow.
+- Add offline evaluation records, conservative baseline comparison, synthetic fixtures and regression tests.
+- Preserve existing approval, security and retry boundaries; no autonomous execution or self-modification.
+
 ## 0.3.0
 
 - Add a goal-only prompt and offline goal packet CLI with optional validated JSON inputs.
